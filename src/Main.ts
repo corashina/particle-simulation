@@ -14,11 +14,10 @@ animate();
 
 function init(): void {
     camera = new THREE.PerspectiveCamera(28, window.innerWidth / window.innerHeight, 1, 10000);
-    camera.position.z = 100;
+    camera.position.z = 200;
 
     scene = new THREE.Scene();
     particleSystem = new ParticleEngine();
-    console.log(particleSystem)
 
     scene.add(particleSystem);
 
@@ -50,16 +49,28 @@ function animate(): void {
 
     requestAnimationFrame(animate);
 
-    // var delta = clock.getDelta();
-    // tick += delta;
-    // if (tick < 0) tick = 0;
-    // if (delta > 0) {
-    //     options.position.x = Math.sin(tick * spawnerOptions.horizontalSpeed) * 20;
-    //     options.position.y = Math.sin(tick * spawnerOptions.verticalSpeed) * 10;
-    //     options.position.z = Math.sin(tick * spawnerOptions.horizontalSpeed + spawnerOptions.verticalSpeed) * 5;
-    //     for (var x = 0; x < spawnerOptions.spawnRate * delta; x++) particleSystem.spawnParticle(options);
-    // }
-    // particleSystem.update(tick);
+    var delta = clock.getDelta();
+
+    tick += delta;
+
+    if (tick < 0) tick = 0;
+
+    if (delta > 0) {
+
+        options.position.x = Math.sin(tick * spawnerOptions.horizontalSpeed) * 20;
+        options.position.y = Math.sin(tick * spawnerOptions.verticalSpeed) * 10;
+        options.position.z = Math.sin(tick * spawnerOptions.horizontalSpeed + spawnerOptions.verticalSpeed) * 5;
+
+        for (var x = 0; x < spawnerOptions.spawnRate * delta; x++) {
+
+            particleSystem.spawn(options);
+
+
+        }
+
+    }
+
+    particleSystem.update(tick);
     render();
 
 }
